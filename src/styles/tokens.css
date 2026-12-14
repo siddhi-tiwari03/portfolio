@@ -1,0 +1,145 @@
+/*
+  DESIGN TOKENS
+  Change the look of the whole site from this one file.
+  Components must use these variables and never hard-code colors, fonts or spacing.
+*/
+
+:root {
+  /* Palette (pastels) */
+  --palette-background: #f7f5ff;
+  --palette-secondary: #e7deff;
+  --palette-accent: #c8b6f0;
+  --palette-highlight: #a8b8e8;
+  --palette-text: #33334d;
+
+  /* Darker tints of the palette, for hover states and readable small text.
+     Pastels alone are too light to pass contrast as text. */
+  --palette-secondary-strong: #d9ccfa;
+  --palette-accent-strong: #b3a0e6;
+  --palette-highlight-strong: #8fa2dc;
+  --palette-text-soft: #5e5e7a;
+  --palette-text-strong: #22223a;
+  --palette-white: #ffffff;
+
+  /* Semantic colors (use these in components) */
+  --color-bg: var(--palette-background);
+  --color-bg-alt: var(--palette-secondary);
+  --color-surface: var(--palette-white);
+  --color-text: var(--palette-text);
+  --color-text-strong: var(--palette-text);
+  --color-text-muted: var(--palette-text-soft);
+  --color-border: var(--palette-secondary-strong);
+  --color-accent: var(--palette-accent);
+  --color-accent-hover: var(--palette-accent-strong);
+  --color-secondary: var(--palette-secondary);
+  --color-secondary-hover: var(--palette-secondary-strong);
+  --color-highlight: var(--palette-highlight);
+  --color-highlight-hover: var(--palette-highlight-strong);
+  --color-link: var(--palette-text);
+  --color-link-hover: var(--palette-text-strong);
+  --color-focus: var(--palette-text);
+
+  /* Background art: editorial collage + topographic contours (Hero/HeroArt).
+     Uses only the existing palette; strength is set per layer in HeroArt.css. */
+  --color-bg-alt-soft: rgb(231 222 255 / 0.55); /* tinted sections; lets the grain show through */
+  --art-contour: var(--palette-accent-strong);
+  --art-contour-alt: var(--palette-highlight-strong);
+  --art-paper-lavender: var(--palette-secondary);
+  --art-paper-blue: var(--palette-highlight);
+  --art-paper-pink: var(--chibi-kurta);
+  --art-halftone: var(--palette-highlight-strong);
+  --art-shadow: rgb(51 51 77 / 0.07);
+  /* Fine paper grain (fractal noise tinted with the text colour, ~4% strength) */
+  --texture-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.2 0 0 0 0 0.3 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+
+  /* ID card + lanyard */
+  --card-bg: var(--palette-white);
+  --card-band: var(--palette-accent);
+  --card-shadow: 0 24px 40px -24px rgb(51 51 77 / 0.45), 0 0 0 1px rgb(51 51 77 / 0.06);
+  --strap: var(--palette-highlight);
+  --strap-text: rgb(51 51 77 / 0.55);
+  --clip-light: #ecebf3;
+  --clip-dark: #b7b5c8;
+
+  /* Chibi character (anime cel style: flat fills + dark line art) */
+  --chibi-line: #3d2a31;
+  --chibi-hair: #33252b;
+  --chibi-hair-shade: #22181d;
+  --chibi-hair-shine: #6a5260;
+  --chibi-skin: #f6d2b8;
+  --chibi-skin-shade: #e8b496;
+  --chibi-blush: #f4a3b0;
+  --chibi-eye-white: #ffffff;
+  --chibi-iris-top: #2a1718;
+  --chibi-iris-bottom: #8a5440;
+  --chibi-iris-glint: #d9a07a;
+  --chibi-pupil: #160c0e;
+  --chibi-mouth: #9a3d50;
+  --chibi-tongue: #ee8fa0;
+  --chibi-kurta: #f9d7e2;
+  --chibi-kurta-shade: #efbfcf;
+  --chibi-embroidery: #ffffff;
+  --chibi-henna: #b4583f;
+  --chibi-legging: #fbf9ff;
+  --chibi-shoe: var(--palette-highlight);
+
+  /* Loader hole */
+  --hole-inner: #3b3856;
+  --hole-outer: #5a557c;
+  --hole-rim: var(--palette-highlight);
+
+  /* Fonts */
+  --font-heading: 'Fredoka', 'DM Sans', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  /* Font sizes (fluid, mobile-first) */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+  --text-3xl: clamp(2.5rem, 1.6rem + 3.5vw, 4rem);
+  --text-display: clamp(3.5rem, 1.6rem + 8vw, 8.5rem);
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --leading-tight: 1.1;
+  --leading-body: 1.65;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Layout */
+  --container-max: 72rem;
+  --container-pad: var(--space-4);
+  --section-pad-y: var(--space-8);
+  --header-height: 4rem;
+
+  /* Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+
+  /* Effects */
+  --shadow-sm: 0 1px 2px rgb(51 51 77 / 0.08);
+  --transition: 160ms ease;
+}
+
+@media (min-width: 48em) {
+  :root {
+    --container-pad: var(--space-6);
+    --section-pad-y: var(--space-9);
+  }
+}

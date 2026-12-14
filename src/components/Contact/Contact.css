@@ -1,0 +1,20 @@
+.contact__inner {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.contact__inner .section__title {
+  margin-bottom: 0;
+}
+
+.contact__text {
+  max-width: 40rem;
+}
+
+.contact__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  font-weight: var(--weight-medium);
+}

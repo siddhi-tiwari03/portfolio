@@ -1,0 +1,346 @@
+/* Lanyard */
+.lanyard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Rotated by useSwing.js around the top of the straps */
+.lanyard__swing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+  touch-action: pan-y; /* sideways drags swing it; vertical drags still scroll */
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* Two straps in a V; the SVG inside fills this box */
+.lanyard__straps {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.lanyard__straps svg {
+  display: block;
+  overflow: visible;
+}
+
+.lanyard__strap {
+  fill: none;
+  stroke: var(--strap);
+  stroke-width: 20;
+}
+
+.lanyard__stitch {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.55);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.lanyard__strap-text {
+  font-family: var(--font-heading);
+  font-size: 9px;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.18em;
+  fill: var(--strap-text);
+}
+
+.lanyard__clip {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -2px;
+}
+
+.lanyard__clip-body {
+  width: 2.25rem;
+  height: 1.4rem;
+  border-radius: 0.4rem 0.4rem 0.6rem 0.6rem;
+  background: linear-gradient(180deg, var(--clip-light), var(--clip-dark));
+}
+
+.lanyard__clip-ring {
+  width: 1.1rem;
+  height: 1.3rem;
+  margin-top: -0.2rem;
+  border: 0.22rem solid var(--clip-dark);
+  border-radius: 50%;
+}
+
+@media (min-width: 56em) {
+  .lanyard,
+  .lanyard__swing {
+    flex: 1;
+  }
+
+  .lanyard__straps {
+    flex: 1 1 0;
+    width: 7rem;
+    height: auto;
+    min-height: 8rem;
+  }
+}
+
+/* Card */
+.id-card {
+  position: relative;
+  width: clamp(13.5rem, 60vw, 15.5rem);
+  margin-top: -0.95rem; /* the ring hooks through the slot */
+  perspective: 1400px;
+  cursor: grab;
+}
+
+.id-card:active {
+  cursor: grabbing;
+}
+
+@media (min-width: 56em) {
+  .id-card {
+    width: clamp(15.5rem, 22vw, 18.5rem);
+  }
+}
+
+.id-card__inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 700ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.id-card--flipped .id-card__inner {
+  transform: rotateY(180deg);
+}
+
+.id-card__face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-4) var(--space-4) 0;
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+  text-align: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.id-card__face--back {
+  transform: rotateY(180deg);
+}
+
+.id-card__slot {
+  width: 3rem;
+  height: 0.5rem;
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  box-shadow: inset 0 1px 2px rgb(51 51 77 / 0.25);
+}
+
+.id-card__issuer {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+/* Grows to fill any extra height (both faces share the taller face's height) */
+.id-card__photo {
+  flex: 1 0 auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1.08;
+  object-fit: cover;
+  object-position: 50% 25%;
+  border-radius: var(--radius-md);
+  background: var(--color-highlight);
+}
+
+.id-card__name {
+  margin-top: var(--space-4);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.id-card__title {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.id-card__subtitle,
+.id-card__location {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* Back face */
+.id-card__back-body {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  text-align: left;
+}
+
+.id-card__heading {
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-2);
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+}
+
+.id-card__heading:first-child {
+  margin-top: 0;
+}
+
+/* Experience timeline: a soft-blue rail with a dot per job */
+.id-card__timeline {
+  display: grid;
+  gap: var(--space-3);
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--color-highlight);
+  margin-left: 0.3rem;
+}
+
+.id-card__job {
+  position: relative;
+  display: grid;
+}
+
+.id-card__job::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--space-4) - 0.4rem);
+  top: 0.35rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 2px solid var(--card-bg);
+  border-radius: 50%;
+  background: var(--color-highlight-hover);
+}
+
+.id-card__job-role {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: 1.35;
+}
+
+.id-card__job-company {
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
+.id-card__job-period {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+.id-card__edu {
+  display: grid;
+}
+
+.id-card__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.id-card__stack li {
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-secondary);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+/* Bottom band */
+.id-card__band {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: calc(100% + 2 * var(--space-4));
+  margin: auto calc(-1 * var(--space-4)) 0;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: var(--card-band);
+}
+
+/* Both faces share one height (the taller one); the band always sits at the bottom. */
+.id-card__location {
+  margin-bottom: var(--space-4);
+}
+
+.id-card__back-body {
+  margin-bottom: var(--space-4);
+}
+
+.id-card__barcode {
+  flex: none;
+  width: 2.75rem;
+  height: 1.1rem;
+  opacity: 0.75;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-text) 0 1.5px,
+    transparent 1.5px 3px,
+    var(--color-text) 3px 4px,
+    transparent 4px 6.5px,
+    var(--color-text) 6.5px 8.5px,
+    transparent 8.5px 10px
+  );
+}
+
+.id-card__id {
+  white-space: nowrap;
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+}
+
+/* Hover darkens only. No movement. */
+.id-card__flip {
+  flex: none;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+  padding: 0.3rem 0.7rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.55);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+  transition: background-color var(--transition);
+}
+
+@media (hover: hover) {
+  .id-card__flip:hover {
+    background: rgb(51 51 77 / 0.12);
+  }
+}
+
+.id-card__flip-icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .id-card__inner {
+    transition: none;
+  }
+}

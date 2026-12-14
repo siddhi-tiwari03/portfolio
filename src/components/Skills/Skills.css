@@ -1,0 +1,16 @@
+.skills__grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.skills__group-title {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-lg);
+}
+
+@media (min-width: 48em) {
+  .skills__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6) var(--space-7);
+  }
+}

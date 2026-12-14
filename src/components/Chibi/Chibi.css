@@ -1,0 +1,128 @@
+/* Shapes. Colors come from tokens.css. */
+.chibi {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.chibi__ink {
+  stroke: var(--chibi-line);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.chibi__ink-thin {
+  stroke: var(--chibi-line);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.chibi__hair { fill: var(--chibi-hair); }
+.chibi__hair-shade { fill: var(--chibi-hair-shade); }
+.chibi__hair-shine { fill: var(--chibi-hair-shine); }
+
+.chibi__skin { fill: var(--chibi-skin); }
+.chibi__skin-shade { fill: var(--chibi-skin-shade); }
+.chibi__face-shade { fill: var(--chibi-skin-shade); opacity: 0.55; }
+.chibi__blush { fill: var(--chibi-blush); opacity: 0.6; }
+.chibi__blush-lines {
+  fill: none;
+  stroke: var(--chibi-mouth);
+  stroke-width: 1;
+  stroke-linecap: round;
+  opacity: 0.35;
+}
+
+.chibi__eye-white { fill: var(--chibi-eye-white); }
+.chibi__pupil { fill: var(--chibi-pupil); }
+.chibi__glint { fill: var(--chibi-iris-glint); opacity: 0.85; }
+.chibi__sparkle { fill: var(--chibi-eye-white); }
+
+.chibi__lash,
+.chibi__lower-lash,
+.chibi__brow,
+.chibi__nose,
+.chibi__crease,
+.chibi__collar {
+  fill: none;
+  stroke: var(--chibi-line);
+  stroke-linecap: round;
+}
+.chibi__lash { stroke-width: 3.6; }
+.chibi__lower-lash { stroke-width: 1.1; opacity: 0.6; }
+.chibi__brow { stroke-width: 2.2; }
+.chibi__brow--angry { stroke-width: 3; }
+.chibi__nose { stroke-width: 1.4; opacity: 0.6; }
+.chibi__crease { stroke-width: 1.1; opacity: 0.55; }
+.chibi__collar { stroke-width: 1.6; }
+
+.chibi__mouth { fill: var(--chibi-mouth); }
+.chibi__tongue { fill: var(--chibi-tongue); }
+
+.chibi__kurta { fill: var(--chibi-kurta); }
+.chibi__kurta-shade { fill: var(--chibi-kurta-shade); }
+.chibi__flower { fill: var(--chibi-embroidery); }
+.chibi__flower-center { fill: var(--chibi-kurta-shade); }
+.chibi__vine,
+.chibi__stitch {
+  fill: none;
+  stroke: var(--chibi-embroidery);
+  stroke-linecap: round;
+}
+.chibi__vine { stroke-width: 1.6; }
+.chibi__stitch { stroke-width: 2.2; stroke-dasharray: 0.5 4; }
+
+.chibi__legging { fill: var(--chibi-legging); }
+.chibi__shoe { fill: var(--chibi-shoe); }
+.chibi__henna { fill: var(--chibi-henna); }
+.chibi__henna-ring { fill: none; stroke: var(--chibi-henna); stroke-width: 0.8; }
+
+/* Moods: 'happy' (default) and 'oops' (error pages) */
+.chibi__mouth-oops {
+  fill: none;
+  stroke: var(--chibi-line);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.chibi__sweat { fill: var(--palette-highlight); }
+
+.chibi__mouth-oops,
+.chibi__brows-oops,
+.chibi__sweat {
+  display: none;
+}
+
+.chibi--oops .chibi__mouth-oops,
+.chibi--oops .chibi__brows-oops,
+.chibi--oops .chibi__sweat {
+  display: inline;
+}
+
+.chibi--oops .chibi__mouth-happy,
+.chibi--oops .chibi__brows-happy {
+  display: none;
+}
+
+/* Iris movement eases a little so cursor tracking feels soft */
+.chibi__iris {
+  transition: transform 120ms ease-out;
+}
+
+/* Blink */
+.chibi__eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chibi-blink 5s infinite;
+}
+
+@keyframes chibi-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chibi__eye { animation: none; }
+  .chibi__iris { transition: none; }
+}

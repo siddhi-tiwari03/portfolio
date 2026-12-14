@@ -1,0 +1,101 @@
+/*
+  Geometry (keep in sync):
+  - character is 160px wide -> 208px tall (viewBox 200 x 260)
+  - its hands sit at 178/260 of its height = 142px from its top
+  - the window is 163px tall (20px of headroom), its bottom edge is the hole's centre line
+  so with translateY(20px) the hands rest exactly on the hole.
+*/
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: var(--color-bg);
+  cursor: default;
+  transition: opacity 500ms ease 150ms;
+}
+
+.loader[data-phase='fade'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.loader__pit {
+  position: relative;
+  width: 220px;
+  height: 188px;
+}
+
+.loader__hole {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 200px;
+  height: 50px;
+  margin-left: -100px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 30%, var(--hole-inner) 0 55%, var(--hole-outer) 100%);
+  box-shadow: 0 0 0 5px var(--hole-rim);
+  transform: scale(0);
+  transition: transform 450ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.loader:not([data-phase='start']):not([data-phase='fade']) .loader__hole {
+  transform: scale(1);
+}
+
+.loader[data-phase='fade'] .loader__hole {
+  transform: scale(0);
+  transition-duration: 300ms;
+}
+
+.loader__window {
+  position: absolute;
+  left: 50%;
+  bottom: 25px; /* hole centre */
+  width: 160px;
+  height: 163px;
+  margin-left: -80px;
+  overflow: hidden;
+}
+
+.loader__char {
+  width: 160px;
+  transform: translateY(170px);
+  transition: transform 650ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+/* Just the hair and eyes above the rim */
+.loader[data-phase='peek'] .loader__char {
+  transform: translateY(66px);
+}
+
+/* Climbs up, hands on the rim */
+.loader[data-phase='up'] .loader__char {
+  transform: translateY(20px);
+  transition: transform 420ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+/* Ducks back into the hole; <Peeker /> then pops up in the corner */
+.loader[data-phase='duck'] .loader__char,
+.loader[data-phase='fade'] .loader__char {
+  transform: translateY(170px);
+  transition: transform 340ms cubic-bezier(0.5, 0, 0.9, 0.4);
+}
+
+.loader__caption {
+  min-height: 1.6em;
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+}

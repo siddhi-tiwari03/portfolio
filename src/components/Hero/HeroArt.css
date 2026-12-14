@@ -1,0 +1,153 @@
+/*
+  Hero background art. Everything here is decorative and kept very quiet:
+  low-contrast lines, faint paper, nothing behind the heading, text or buttons.
+  Mobile-first; the desktop composition is in the min-width block.
+*/
+
+.hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  /* fade out towards the bottom so lines never end in a hard edge at the next section */
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+}
+
+/* ---------- Topographic contours ---------- */
+.hero-art__contours {
+  position: absolute;
+  overflow: visible;
+  fill: none;
+}
+
+.hero-art__contours path {
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+
+.hero-art__line {
+  stroke: var(--art-contour);
+  stroke-width: 1;
+  opacity: 0.32;
+}
+
+.hero-art__line--alt {
+  stroke: var(--art-contour-alt);
+  opacity: 0.3;
+}
+
+/* every 4th ring, slightly heavier, like the index lines on a survey map */
+.hero-art__index {
+  stroke: var(--art-contour);
+  stroke-width: 1.6;
+  opacity: 0.42;
+}
+
+/* phones: one terrain around the card, flowing off the right edge */
+.hero-art__contours--right {
+  width: 600px;
+  top: 4%;
+  right: -300px;
+}
+
+.hero-art__contours--corner {
+  display: none;
+}
+
+/* ---------- Paper cutouts ---------- */
+.hero-art__paper {
+  position: absolute;
+  display: block;
+  background-image: var(--texture-grain);
+  background-size: 180px 180px;
+  filter: drop-shadow(0 10px 18px var(--art-shadow));
+}
+
+/* dusty-blue arch, cropped by the right edge (desktop only: on phones that edge is next to text) */
+.hero-art__paper--arch {
+  display: none;
+  border-radius: 999px 999px 0 0;
+  background-color: var(--art-paper-blue);
+  opacity: 0.26;
+  rotate: -6deg;
+}
+
+/* pale-pink circle with one straight scissor cut, tucked into the top-left corner */
+.hero-art__paper--pink {
+  width: 200px;
+  height: 200px;
+  left: -90px;
+  top: -70px;
+  border-radius: 50%;
+  background-color: var(--art-paper-pink);
+  clip-path: polygon(0 0, 100% 0, 100% 58%, 12% 100%, 0 100%);
+  opacity: 0.5;
+}
+
+/* ---------- Halftone patches (tiny, fading out) ---------- */
+.hero-art__halftone {
+  position: absolute;
+  width: 150px;
+  height: 110px;
+  background-image: radial-gradient(circle, var(--art-halftone) 1.1px, transparent 1.7px);
+  background-size: 9px 9px;
+  -webkit-mask-image: radial-gradient(closest-side, #000 15%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 15%, transparent 100%);
+  opacity: 0.45;
+}
+
+.hero-art__halftone--top {
+  top: 2%;
+  right: 4%;
+}
+
+.hero-art__halftone--bottom {
+  display: none;
+}
+
+/* ---------- Desktop composition ---------- */
+@media (min-width: 56em) {
+  /* peak just off the far-right edge; rings flow behind the ID card */
+  .hero-art__contours--right {
+    width: 1000px;
+    top: calc(44% - 500px);
+    right: -580px;
+  }
+
+  /* small terrain in the lower-left corner, clear of the buttons */
+  .hero-art__contours--corner {
+    display: block;
+    width: 560px;
+    left: -340px;
+    bottom: -340px;
+  }
+
+  .hero-art__paper--arch {
+    display: block;
+    width: 240px;
+    height: 480px;
+    right: -90px;
+    top: auto;
+    bottom: -70px;
+  }
+
+  .hero-art__paper--pink {
+    width: 300px;
+    height: 300px;
+    left: -150px;
+    top: -120px;
+  }
+
+  .hero-art__halftone--top {
+    top: 3%;
+    right: 3%;
+  }
+
+  .hero-art__halftone--bottom {
+    display: block;
+    bottom: 3%;
+    left: 52%;
+  }
+}
