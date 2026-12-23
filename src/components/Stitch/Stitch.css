@@ -1,0 +1,36 @@
+.stitched-text {
+  width: 100%;
+  height: 100%;
+}
+
+.buta {
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.needle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+
+.needle[data-sewing] {
+  opacity: 1;
+}
+
+.needle__steel {
+  fill: #eceaf2;
+}
+
+.needle__shade {
+  fill: rgb(40 5 30 / 0.3);
+}
+
+.needle__eye {
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}

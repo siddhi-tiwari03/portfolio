@@ -1,55 +1,55 @@
-import IdCard from './IdCard.jsx'
-import HeroArt from './HeroArt.jsx'
+import { useRef } from 'react'
 import { profile } from '../../data/profile.js'
+import Needle from '../Stitch/Needle.jsx'
+import { useClothSewing } from './useClothSewing.js'
 import './Hero.css'
 
-/*
-  `ready` turns true when the loader hands over; the lanyard drops in then.
-*/
-export default function Hero({ ready = true }) {
-  const { hero, resume } = profile
+// `ready` turns true when the loader opens; the sewing starts then.
+export default function Hero({ ready }) {
+  const { hero, name, resume } = profile
+  const sectionRef = useRef(null)
+  const canvasRef = useRef(null)
+  const boxRef = useRef(null)
+  const needleRef = useRef(null)
+  const flowersRef = useRef(null)
+  const onClick = useClothSewing({
+    scripts: hero.scripts,
+    ready,
+    sectionRef,
+    canvasRef,
+    boxRef,
+    needleRef,
+    flowersRef,
+  })
 
   return (
-    <section
-      id="top"
-      className={`hero${ready ? ' hero--ready' : ''}`}
-      aria-labelledby="hero-title"
-    >
-      <HeroArt />
-      <div className="container hero__inner">
-        <div className="hero__text">
-          <p className="hero__greeting">{hero.greeting}</p>
-          <h1 id="hero-title" className="hero__name">
-            {profile.name}
-          </h1>
-          <p className="hero__lead">{profile.intro}</p>
+    <section ref={sectionRef} id="top" className="hero cloth" aria-labelledby="hero-title" onClick={onClick}>
+      <canvas ref={canvasRef} className="hero__canvas" aria-hidden="true" />
+      <div ref={flowersRef} className="hero__flowers" aria-hidden="true" />
+      <Needle ref={needleRef} />
 
-          <dl className="hero__meta">
-            {hero.meta.map((item) => (
-              <div key={item.label} className="hero__meta-item">
-                <dt>{item.label}</dt>
-                <dd>{item.value}</dd>
-              </div>
+      <div className="hero__layout page">
+        <h1 id="hero-title" className="sr-only">
+          {name}
+        </h1>
+        <div ref={boxRef} className="hero__name-space" />
+
+        <div className="hero__foot">
+          <p className="hero__lead" data-no-sew>
+            {hero.lead}
+          </p>
+          <div className="hero__actions" data-no-sew>
+            {hero.actions.map((action) => (
+              <a key={action.href} className="patch" href={action.href}>
+                {action.label}
+              </a>
             ))}
-          </dl>
-
-          <div className="hero__actions">
-            <a className="btn" href={hero.primaryCta.href}>
-              {hero.primaryCta.label}
-            </a>
-            <a className="btn btn--blue" href={hero.secondaryCta.href}>
-              {hero.secondaryCta.label}
-            </a>
             {resume && (
-              <a className="btn btn--outline" href={resume.url} download={resume.downloadName}>
-                {hero.resumeCta}
+              <a className="patch" href={resume.url} download={resume.downloadName}>
+                {hero.resumeLabel}
               </a>
             )}
           </div>
-        </div>
-
-        <div className="hero__lanyard-col">
-          <IdCard ready={ready} />
         </div>
       </div>
     </section>

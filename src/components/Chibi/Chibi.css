@@ -86,7 +86,7 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.chibi__sweat { fill: var(--palette-highlight); }
+.chibi__sweat { fill: #a8b8e8; }
 
 .chibi__mouth-oops,
 .chibi__brows-oops,

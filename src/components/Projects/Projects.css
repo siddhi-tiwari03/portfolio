@@ -1,76 +1,273 @@
-.projects__grid {
-  display: grid;
-  gap: var(--space-5);
+.projects__intro {
+  padding-block: max(6rem, var(--space-9)) var(--space-9);
 }
 
-@media (min-width: 48em) {
-  .projects__grid {
-    grid-template-columns: repeat(2, 1fr);
+.projects__index button {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: var(--space-4);
+  width: 100%;
+  padding-block: var(--space-3);
+  border-bottom: 2px dashed rgb(42 16 48 / 0.25);
+  text-align: left;
+}
+
+/* A swatch, cut with pinking shears */
+.projects__swatch {
+  grid-row: 1 / span 3;
+  width: 3rem;
+  height: 3rem;
+  clip-path: polygon(
+    0 8%, 10% 0, 20% 8%, 30% 0, 40% 8%, 50% 0, 60% 8%, 70% 0, 80% 8%, 90% 0, 100% 8%,
+    100% 92%, 90% 100%, 80% 92%, 70% 100%, 60% 92%, 50% 100%, 40% 92%, 30% 100%, 20% 92%, 10% 100%, 0 92%
+  );
+  transition: width 220ms ease;
+}
+
+.projects__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 0.9rem + 2.4vw, 2.25rem);
+  line-height: 1.1;
+}
+
+/* The second column, whatever the row */
+.projects__name,
+.projects__summary,
+.projects__role {
+  grid-column: 2;
+}
+
+.projects__summary {
+  font-weight: 500;
+}
+
+.projects__role {
+  color: var(--ink-soft);
+}
+
+@media (hover: hover) {
+  .projects__index button:hover .projects__swatch {
+    width: 6rem;
   }
 }
 
-.project-card {
-  display: flex;
-  flex-direction: column;
+/* ---------- The pile ---------- */
+.project {
   overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-sm);
 }
 
-.project-card__image {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+.project--light {
+  --on-cloth: var(--thread);
 }
 
-.project-card__image--placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-secondary);
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-
-.project-card__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-5);
-}
-
-.project-card__title {
-  font-size: var(--text-xl);
-}
-
-.project-card__role {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-
-.project-card__status {
-  margin-left: var(--space-2);
-  padding: 0 var(--space-2);
-  border-radius: var(--radius-pill);
-  background: var(--color-accent);
-  color: var(--color-text);
-}
-
-.project-card__highlights {
+.project__inner {
   display: grid;
-  gap: var(--space-1);
-  padding-left: var(--space-5);
-  list-style: disc;
+  gap: var(--space-7);
+  padding-block: 6rem var(--space-9);
 }
 
-.project-card__links {
+.project__text {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  min-width: 0;
+  container-type: inline-size;
+}
+
+/* Sized so the longest name, SchoolConnect360°, fits its column on one line */
+.project__title {
+  font-size: min(var(--text-project), 10.6cqi);
+  line-height: 0.98;
+}
+
+.project__role {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  font-weight: 600;
+}
+
+.project__status {
+  padding: 0.15rem 0.7rem 0.05rem;
+  border: 1.5px dashed currentColor;
+  border-radius: 0.3rem;
+}
+
+.project__description {
+  max-width: 34rem;
+  font-size: var(--text-lg);
+  line-height: 1.42;
+}
+
+.project__highlights {
+  display: grid;
+  gap: var(--space-1);
+  padding-left: 1.1rem;
+  list-style: '– ';
+}
+
+.project__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem var(--space-4);
+  font-weight: 600;
+}
+
+.project__results {
+  width: 100%;
+  max-width: 34rem;
+}
+
+.project__results-label {
+  font-weight: 700;
+}
+
+.project__result {
+  display: grid;
+  grid-template-columns: 1fr 9.5rem;
+  align-items: center;
   gap: var(--space-4);
-  margin-top: auto;
-  padding-top: var(--space-2);
-  font-weight: var(--weight-medium);
+  border-bottom: 2px dashed rgb(42 16 48 / 0.25);
+  line-height: 1.25;
+}
+
+.project__result dd {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.project__result strong {
+  min-width: 4rem;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.project__thread {
+  flex: 1;
+  border-top: 3px dashed var(--thread);
+}
+
+/* The screenshot is sewn on like a patch */
+.project__media {
+  position: relative;
+  min-width: 0;
+}
+
+.project__frame {
+  position: relative;
+  padding: 0.85rem;
+  background: var(--thread);
+  box-shadow: 0 2px 3px rgb(42 16 48 / 0.3), 0 22px 40px -22px rgb(42 16 48 / 0.6);
+}
+
+.project__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0.3rem;
+  border: 2px dashed var(--cloth);
+  pointer-events: none;
+}
+
+.project__frame img {
+  width: 100%;
+  height: auto;
+}
+
+/* Phones: crop wide screenshots, so what is in them stays readable */
+@media (max-width: 36em) {
+  .project__media:not(.project__media--phone) .project__frame img {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+}
+
+.project__media--phone .project__frame {
+  width: min(100%, 21rem);
+  margin-inline: auto;
+}
+
+.project__buta {
+  position: absolute;
+  right: -1.5rem;
+  bottom: -4.75rem;
+  width: 10rem;
+}
+
+@media (min-width: 60em) {
+  .project__inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    align-items: center;
+    padding-block: 7rem var(--space-9);
+  }
+
+  .project--flipped .project__media {
+    order: -1;
+  }
+
+  .project--flipped .project__inner {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+  }
+
+  .project__media--phone .project__frame {
+    width: min(100%, 27rem, 60svh);
+  }
+
+  .project__buta {
+    right: -4.5rem;
+    bottom: -12rem;
+    width: 21rem;
+  }
+
+  .project--flipped .project__buta {
+    right: auto;
+    left: -4.5rem;
+  }
+
+  .project__media--phone .project__buta {
+    left: -1rem;
+    bottom: -5rem;
+    width: 24rem;
+  }
+
+  .projects__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--space-7);
+  }
+
+}
+
+@media (min-width: 78em) {
+  .projects__index button {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .projects__swatch {
+    grid-row: 1 / span 2;
+  }
+
+  .projects__role {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+}
+
+/* Pile them up only where a whole project fits on the screen */
+@media (min-width: 60em) and (min-height: 43em) {
+  .project {
+    position: sticky;
+    top: 0;
+  }
+
+  .project__inner {
+    min-height: 100svh;
+    padding-block: calc(var(--nav-height) + 1.5rem) var(--space-6);
+  }
 }

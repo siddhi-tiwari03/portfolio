@@ -1,28 +1,22 @@
 .error-page {
-  position: relative;
-  isolation: isolate;
+  --cloth: var(--rani);
+  --on-cloth: var(--thread);
   display: flex;
   flex-direction: column;
   min-height: 100svh;
 }
 
 .error-page__top {
-  padding: var(--space-4) var(--container-pad);
+  padding-block: var(--space-5);
 }
 
 .error-page__brand {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-family: var(--font-heading);
-  font-size: var(--text-lg);
-  font-weight: var(--weight-semibold);
-  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 1.375rem;
   text-decoration: none;
-}
-
-.error-page__brand:hover {
-  color: var(--color-link-hover);
 }
 
 .error-page__main {
@@ -31,66 +25,35 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: var(--space-6) var(--container-pad) var(--space-9);
+  padding-block: var(--space-6) var(--space-8);
   text-align: center;
 }
 
-/*
-  Same hole as the loader. Character is 150px wide (195px tall); her hands
-  sit at 178/260 of her height = 133.5px, which lands on the hole's centre line.
-*/
-.error-page__pit {
-  position: relative;
-  width: 200px;
-  height: 160px;
-  margin-bottom: var(--space-5);
-}
-
-.error-page__hole {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 190px;
-  height: 46px;
-  margin-left: -95px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 30%, var(--hole-inner) 0 55%, var(--hole-outer) 100%);
-  box-shadow: 0 0 0 5px var(--hole-rim);
-}
-
-.error-page__window {
-  position: absolute;
-  left: 50%;
-  bottom: 23px; /* hole centre */
-  width: 150px;
-  height: 137px;
-  margin-left: -75px;
+/* She peeks over the hem; cut off just under her hands */
+.error-page__peek {
+  width: 11rem;
+  aspect-ratio: 200 / 187;
   overflow: hidden;
 }
 
-.error-page__chibi {
-  width: 150px;
-  translate: 0 3.5px;
+.error-page__hem {
+  width: min(100%, 26rem);
+  margin-bottom: var(--space-6);
+  border-top: 4px dashed var(--thread);
 }
 
 .error-page__code {
-  font-family: var(--font-heading);
-  font-size: var(--text-lg);
-  font-weight: var(--weight-medium);
-  letter-spacing: 0.32em;
-  color: var(--color-text-muted);
+  font-weight: 600;
 }
 
 .error-page__title {
-  margin-top: var(--space-2);
-  font-size: var(--text-3xl);
+  font-size: var(--text-section);
 }
 
 .error-page__text {
   max-width: 28rem;
-  margin-top: var(--space-3);
+  margin-top: var(--space-4);
   font-size: var(--text-lg);
-  text-wrap: pretty;
 }
 
 .error-page__actions {
@@ -101,6 +64,7 @@
   margin-top: var(--space-6);
 }
 
-button.btn {
-  cursor: pointer;
+.error-page__second {
+  --patch: var(--ink);
+  --on-patch: var(--thread);
 }

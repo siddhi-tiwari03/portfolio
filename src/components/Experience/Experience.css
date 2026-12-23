@@ -1,44 +1,50 @@
-.experience__list {
+.job {
   display: grid;
   gap: var(--space-5);
+  padding-block: var(--space-6);
+  border-top: 2px dashed var(--rani);
 }
 
-.experience__item {
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-left: 4px solid var(--color-accent);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-}
-
-.experience__header {
+.job__company {
   margin-bottom: var(--space-3);
+  font-size: var(--text-title);
 }
 
-.experience__role {
-  font-size: var(--text-xl);
+.job__role {
+  font-size: var(--text-lg);
+  font-weight: 600;
 }
 
-.experience__company {
-  color: var(--color-text-strong);
-  font-weight: var(--weight-medium);
+.job__period {
+  color: var(--ink-soft);
 }
 
-.experience__period {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-
-@media (min-width: 48em) {
-  .experience__item {
-    padding: var(--space-5);
-  }
-}
-
-.experience__points {
+.job__points {
   display: grid;
-  gap: var(--space-2);
-  margin-bottom: var(--space-4);
-  padding-left: var(--space-5);
-  list-style: disc;
+  gap: var(--space-3);
+  max-width: 42rem;
+  font-size: var(--text-lg);
+  line-height: 1.45;
+}
+
+.job__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem var(--space-4);
+  margin-top: var(--space-5);
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+@media (min-width: 60em) {
+  .job {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-7);
+  }
+
+  .job__head {
+    position: sticky;
+    top: calc(var(--nav-height) + 2rem);
+    align-self: start;
+  }
 }

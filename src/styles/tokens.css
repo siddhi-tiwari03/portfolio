@@ -1,67 +1,57 @@
 /*
   DESIGN TOKENS
-  Change the look of the whole site from this one file.
-  Components must use these variables and never hard-code colors, fonts or spacing.
+  The site is dyed cloth sewn with white thread, after chikankari, the
+  embroidery Lucknow is known for. Each cloth is named after its dye.
 */
 
 :root {
-  /* Palette (pastels) */
-  --palette-background: #f7f5ff;
-  --palette-secondary: #e7deff;
-  --palette-accent: #c8b6f0;
-  --palette-highlight: #a8b8e8;
-  --palette-text: #33334d;
+  --rani: #bf2359; /* deep pink: hero and contact */
+  --haldi: #f2b53a; /* turmeric yellow */
+  --neel: #2a4192; /* indigo blue */
+  --pista: #c3dbb1; /* pistachio */
+  --narangi: #ee7f4b; /* orange */
+  --firozi: #0d666c; /* turquoise */
+  --jamun: #4a1c50; /* plum */
+  --gulabi: #f4c1cd; /* the pink of the kurta in the photo */
+  --muslin: #fcfafd; /* undyed cloth */
+  --ink: #2a1030;
+  --ink-soft: #6b5571;
+  --thread: #ffffff;
 
-  /* Darker tints of the palette, for hover states and readable small text.
-     Pastels alone are too light to pass contrast as text. */
-  --palette-secondary-strong: #d9ccfa;
-  --palette-accent-strong: #b3a0e6;
-  --palette-highlight-strong: #8fa2dc;
-  --palette-text-soft: #5e5e7a;
-  --palette-text-strong: #22223a;
-  --palette-white: #ffffff;
+  /* Every section sets these two; everything inside uses them */
+  --cloth: var(--muslin);
+  --on-cloth: var(--ink);
 
-  /* Semantic colors (use these in components) */
-  --color-bg: var(--palette-background);
-  --color-bg-alt: var(--palette-secondary);
-  --color-surface: var(--palette-white);
-  --color-text: var(--palette-text);
-  --color-text-strong: var(--palette-text);
-  --color-text-muted: var(--palette-text-soft);
-  --color-border: var(--palette-secondary-strong);
-  --color-accent: var(--palette-accent);
-  --color-accent-hover: var(--palette-accent-strong);
-  --color-secondary: var(--palette-secondary);
-  --color-secondary-hover: var(--palette-secondary-strong);
-  --color-highlight: var(--palette-highlight);
-  --color-highlight-hover: var(--palette-highlight-strong);
-  --color-link: var(--palette-text);
-  --color-link-hover: var(--palette-text-strong);
-  --color-focus: var(--palette-text);
+  /* The weave of the fabric, over any dye */
+  --weave:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.055) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(20 0 20 / 0.035) 0 1px, transparent 1px 3px);
 
-  /* Background art: editorial collage + topographic contours (Hero/HeroArt).
-     Uses only the existing palette; strength is set per layer in HeroArt.css. */
-  --color-bg-alt-soft: rgb(231 222 255 / 0.55); /* tinted sections; lets the grain show through */
-  --art-contour: var(--palette-accent-strong);
-  --art-contour-alt: var(--palette-highlight-strong);
-  --art-paper-lavender: var(--palette-secondary);
-  --art-paper-blue: var(--palette-highlight);
-  --art-paper-pink: var(--chibi-kurta);
-  --art-halftone: var(--palette-highlight-strong);
-  --art-shadow: rgb(51 51 77 / 0.07);
-  /* Fine paper grain (fractal noise tinted with the text colour, ~4% strength) */
-  --texture-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.2 0 0 0 0 0.3 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --font-display: 'Yatra One', 'Anek Latin', system-ui, serif;
+  --font-body: 'Anek Latin', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* ID card + lanyard */
-  --card-bg: var(--palette-white);
-  --card-band: var(--palette-accent);
-  --card-shadow: 0 24px 40px -24px rgb(51 51 77 / 0.45), 0 0 0 1px rgb(51 51 77 / 0.06);
-  --strap: var(--palette-highlight);
-  --strap-text: rgb(51 51 77 / 0.55);
-  --clip-light: #ecebf3;
-  --clip-dark: #b7b5c8;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: clamp(1.1875rem, 1.1rem + 0.35vw, 1.4375rem);
+  --text-title: clamp(1.75rem, 1.5rem + 1.1vw, 2.5rem);
+  --text-project: clamp(2.5rem, 1.7rem + 3vw, 4.5rem);
+  --text-section: clamp(3rem, 1.9rem + 4.8vw, 6.5rem);
 
-  /* Chibi character (anime cel style: flat fills + dark line art) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: clamp(5rem, 9vw, 9rem);
+
+  --page: 86rem;
+  --gutter: clamp(1.25rem, 4.5vw, 4.5rem);
+  --nav-height: 3.25rem;
+
+  /* Colors of the chibi (anime cel style: flat fills + dark line art) */
   --chibi-line: #3d2a31;
   --chibi-hair: #33252b;
   --chibi-hair-shade: #22181d;
@@ -81,65 +71,5 @@
   --chibi-embroidery: #ffffff;
   --chibi-henna: #b4583f;
   --chibi-legging: #fbf9ff;
-  --chibi-shoe: var(--palette-highlight);
-
-  /* Loader hole */
-  --hole-inner: #3b3856;
-  --hole-outer: #5a557c;
-  --hole-rim: var(--palette-highlight);
-
-  /* Fonts */
-  --font-heading: 'Fredoka', 'DM Sans', system-ui, sans-serif;
-  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-
-  /* Font sizes (fluid, mobile-first) */
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.375rem;
-  --text-2xl: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
-  --text-3xl: clamp(2.5rem, 1.6rem + 3.5vw, 4rem);
-  --text-display: clamp(3.5rem, 1.6rem + 8vw, 8.5rem);
-
-  --weight-regular: 400;
-  --weight-medium: 500;
-  --weight-semibold: 600;
-  --weight-bold: 700;
-  --leading-tight: 1.1;
-  --leading-body: 1.65;
-
-  /* Spacing scale */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4rem;
-  --space-9: 6rem;
-
-  /* Layout */
-  --container-max: 72rem;
-  --container-pad: var(--space-4);
-  --section-pad-y: var(--space-8);
-  --header-height: 4rem;
-
-  /* Radius */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1.25rem;
-  --radius-pill: 999px;
-
-  /* Effects */
-  --shadow-sm: 0 1px 2px rgb(51 51 77 / 0.08);
-  --transition: 160ms ease;
-}
-
-@media (min-width: 48em) {
-  :root {
-    --container-pad: var(--space-6);
-    --section-pad-y: var(--space-9);
-  }
+  --chibi-shoe: #a8b8e8;
 }

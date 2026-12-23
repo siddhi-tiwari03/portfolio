@@ -22,12 +22,12 @@ try {
 
   // Color variables from tokens.css, and the character's styles.
   const tokens = readFileSync(`${root}src/styles/tokens.css`, 'utf8')
-  const vars = tokens.match(/--(palette|chibi)-[\w-]+:[^;]+;/g).join('\n  ')
+  const vars = tokens.match(/--chibi-[\w-]+:[^;]+;/g).join('\n  ')
   const chibiCss = readFileSync(`${root}src/components/Chibi/Chibi.css`, 'utf8')
   const style = `<style>:root {\n  ${vars}\n}\n${chibiCss}\n* { animation: none !important; transition: none !important; }</style>`
 
-  // Soft lavender disc behind her head so she reads on light and dark tabs.
-  const disc = '<circle cx="100" cy="88" r="74" fill="#e7deff"/>'
+  // Turmeric yellow disc behind her head so she reads on light and dark tabs.
+  const disc = '<circle cx="100" cy="88" r="74" fill="#f2b53a"/>'
 
   svg = svg
     .replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" ')

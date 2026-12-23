@@ -1,0 +1,125 @@
+.nav {
+  position: fixed;
+  top: 0.75rem;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(100% - 1.5rem);
+  margin-inline: auto;
+  height: var(--nav-height);
+  padding-inline: 1.35rem;
+  background: var(--thread);
+  box-shadow: 0 3px 10px -4px rgb(42 16 48 / 0.45);
+  color: var(--ink);
+}
+
+/* The stitches holding the label at both ends */
+.nav::before,
+.nav::after {
+  content: '';
+  position: absolute;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  left: 0.5rem;
+  border-left: 2px dashed var(--rani);
+}
+
+.nav::after {
+  right: 0.5rem;
+  left: auto;
+}
+
+.nav__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav__toggle {
+  min-width: 3.5rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.nav__links {
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  padding: var(--space-3) 1.35rem var(--space-5);
+  background: var(--thread);
+  box-shadow: 0 12px 24px -10px rgb(42 16 48 / 0.5);
+}
+
+.nav__links--open {
+  display: block;
+}
+
+.nav__links a {
+  display: block;
+  padding-block: 0.7rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav__links .nav__resume {
+  display: inline-block;
+  margin-top: var(--space-2);
+  padding: 0.55rem 1.1rem 0.45rem;
+  background: var(--rani);
+  color: var(--thread);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .nav__links a:hover {
+    text-decoration-line: underline;
+    text-decoration-style: dashed;
+  }
+}
+
+@media (min-width: 52em) {
+  .nav {
+    width: max-content;
+    gap: var(--space-6);
+    padding-right: 1.25rem;
+  }
+
+  .nav__toggle {
+    display: none;
+  }
+
+  .nav__links,
+  .nav__links--open {
+    display: block;
+    position: static;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .nav__links ul {
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+  }
+
+  .nav__links a {
+    font-size: 1.0625rem;
+  }
+
+  .nav__links .nav__resume {
+    margin: 0;
+    padding: 0.4rem 0.9rem 0.3rem;
+  }
+}

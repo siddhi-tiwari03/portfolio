@@ -1,16 +1,94 @@
-.skills__grid {
-  display: grid;
-  gap: var(--space-5);
+.skills {
+  --cloth: var(--gulabi);
 }
 
-.skills__group-title {
-  margin-bottom: var(--space-3);
+.skills__label {
+  margin-bottom: var(--space-5);
   font-size: var(--text-lg);
+  font-weight: 600;
 }
 
-@media (min-width: 48em) {
-  .skills__grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-6) var(--space-7);
+.skills__label--others {
+  margin-block: var(--space-6) 0;
+  padding-top: var(--space-5);
+  border-top: 3px dashed var(--thread);
+}
+
+.skills__stages {
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* One thread runs through the four stages */
+.skills__stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  column-gap: var(--space-5);
+}
+
+.skills__buta {
+  grid-row: 1 / span 2;
+  width: 7rem;
+}
+
+.skills__stage:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 7.5rem;
+  bottom: -1.5rem;
+  left: 3.4rem;
+  border-left: 3px dashed var(--thread);
+}
+
+.skills__name {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-title);
+}
+
+.skills__others {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.skills__others dt {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+}
+
+.skills__others dd {
+  margin: 0;
+}
+
+@media (min-width: 60em) {
+  .skills__stages {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .skills__stage {
+    display: block;
+    font-size: 1.125rem;
+  }
+
+  .skills__buta {
+    width: 11rem;
+    margin-bottom: var(--space-5);
+  }
+
+  .skills__stage:not(:last-child)::after {
+    top: 10.4rem;
+    bottom: auto;
+    left: 7rem;
+    width: calc(100% - 3.5rem);
+    border-top: 3px dashed var(--thread);
+    border-left: 0;
+  }
+
+  .skills__others {
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: var(--space-6);
   }
 }

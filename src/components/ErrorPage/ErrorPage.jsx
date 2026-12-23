@@ -5,7 +5,7 @@ import { profile } from '../../data/profile.js'
 import './ErrorPage.css'
 
 /*
-  Friendly error screen: the chibi peeks out of her hole looking worried.
+  Friendly error screen: the chibi peeks over a hem looking worried.
   Used by 404.html (page not found) and by <ErrorBoundary /> (the site crashed).
 
   actions: [{ label, href }] or [{ label, onClick }]; the first one is the main button.
@@ -15,21 +15,19 @@ export default function ErrorPage({ code, title, text, actions = [] }) {
   const look = useCursorLook(svgRef)
 
   return (
-    <div className="error-page">
-      <header className="error-page__top">
+    <div className="error-page cloth">
+      <header className="error-page__top page">
         <a className="error-page__brand" href="/">
           <img src="/favicon.svg" alt="" width="36" height="36" />
           {profile.name}
         </a>
       </header>
 
-      <main className="error-page__main">
-        <div className="error-page__pit" aria-hidden="true">
-          <div className="error-page__hole" />
-          <div className="error-page__window">
-            <Chibi ref={svgRef} look={look} mood="oops" className="error-page__chibi" />
-          </div>
+      <main className="error-page__main page">
+        <div className="error-page__peek" aria-hidden="true">
+          <Chibi ref={svgRef} look={look} mood="oops" />
         </div>
+        <span className="error-page__hem" aria-hidden="true" />
 
         {code && <p className="error-page__code">{code}</p>}
         <h1 className="error-page__title">{title}</h1>
@@ -37,7 +35,7 @@ export default function ErrorPage({ code, title, text, actions = [] }) {
 
         <div className="error-page__actions">
           {actions.map((action, index) => {
-            const className = `btn${index === 0 ? '' : ' btn--blue'}`
+            const className = `patch${index === 0 ? '' : ' error-page__second'}`
             return action.href ? (
               <a key={action.label} className={className} href={action.href}>
                 {action.label}
