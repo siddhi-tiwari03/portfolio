@@ -200,7 +200,77 @@
   width: 10rem;
 }
 
+/* How it works: a running stitch with a knot at every step */
+.project__steps {
+  position: relative;
+}
+
+.project__steps h4 {
+  margin-bottom: var(--space-4);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+
+.project__steps li {
+  position: relative;
+  padding: 0 0 var(--space-5) 2rem;
+}
+
+.project__steps li:last-child {
+  padding-bottom: 0;
+}
+
+.project__steps li::before {
+  content: '';
+  position: absolute;
+  top: 0.3rem;
+  left: 0;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.project__steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 1.5rem;
+  bottom: 0;
+  left: calc(0.45rem - 1.5px);
+  border-left: 3px dashed currentColor;
+}
+
+@media (min-width: 48em) {
+  .project__steps ol {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .project__steps li,
+  .project__steps li:last-child {
+    padding: 1.8rem var(--space-5) 0 0;
+  }
+
+  .project__steps li::before {
+    top: 0;
+  }
+
+  .project__steps li:not(:last-child)::after {
+    top: calc(0.45rem - 1.5px);
+    right: 0.4rem;
+    bottom: auto;
+    left: 1.3rem;
+    border: 0;
+    border-top: 3px dashed currentColor;
+  }
+}
+
 @media (min-width: 60em) {
+  .project__steps {
+    grid-column: 1 / -1;
+  }
+
   .project__inner {
     grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
     align-items: center;
@@ -236,6 +306,14 @@
     width: 24rem;
   }
 
+  /* Small and to the side, clear of the steps below */
+  .project .project__media--steps .project__buta {
+    right: 1.5rem;
+    bottom: -4.75rem;
+    left: auto;
+    width: 10rem;
+  }
+
   .projects__intro {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -264,6 +342,11 @@
   .project {
     position: sticky;
     top: 0;
+  }
+
+  /* Taller than the screen, so it scrolls past instead of being covered */
+  .project--steps {
+    position: relative;
   }
 
   .project__inner {

@@ -31,6 +31,6 @@ export const othersLabel = 'I also know'
 
 export const others = [
   { title: 'Languages', items: ['C', 'C++', 'Python', 'HTML5', 'CSS3'] },
-  { title: 'Tools', items: ['Next.js', 'MySQL', 'Git', 'Unix and Linux (basic)'] },
+  { title: 'Tools', items: ['Next.js', 'Vite', 'MySQL', 'Git', 'Unix and Linux (basic)'] },
   { title: 'Fundamentals', items: ['Data Structures and Algorithms', 'Object-Oriented Programming (OOP)'] },
 ]

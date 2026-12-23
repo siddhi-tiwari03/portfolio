@@ -29,7 +29,7 @@ src/
 - **The idea:** dyed cloth sewn with white thread, after chikankari, Lucknow's embroidery. Describes the current design; it is not a limit.
 - **Embroidery:** `lib/stitch.js` turns shapes and text into a list of stitches, `Stitch/useSewing.js` paints them over time. The hero (`Hero/useClothSewing.js`) sews the name in Hindi, unpicks it, then sews it in English; a click sews a flower that unpicks itself. Reduced motion draws everything at once.
 - **Loader:** a block prints a flower, a needle sews it, pink dye fills the screen and becomes the hero. Any key, tap or scroll skips it; reduced motion has no loader. The hero starts when it opens (`ready`).
-- **Projects pile:** on large screens the project cloths are `position: sticky` and cover each other; `Projects.jsx` handles jumping and keyboard focus.
+- **Projects pile:** on large screens the project cloths are `position: sticky` and cover each other; `Projects.jsx` handles jumping and keyboard focus. A project with `steps` is taller than the screen, so it scrolls past instead of sticking.
 - **Screenshots:** name the file after the project's id and put it in `src/assets/projects/`; cards without one have no image area. No personal data in screenshots, no GitHub links on cards (private repos).
 - **Design section:** a washing line. `Design/clothesline.js` moves it, `Design/clothRenderer.js` draws the cloths (plain WebGL), `lib/embroider.js` turns each picture into stitches. Images on a white background go in `src/assets/design/`, each with an entry (title, text, alt) in `data/design.js`; hidden while there are none. Without WebGL the plain pictures show.
 - **Resume:** `src/assets/resume.pdf`. It must be a version without the phone number.

@@ -13,6 +13,8 @@
 //   resultsLabel     line above the results (e.g. "Team results")
 //   results          optional before/after numbers [{ label, from, to }]
 //   highlights       optional list of key results
+//   steps            optional list of how it works, in order [{ title, text }]
+//   stepsLabel       line above the steps
 //   tags             tech tags
 //   links            optional [{ label, url }]
 //   imageFocus       which part of a wide screenshot phones show, e.g. '20%' (0% is the left)
@@ -81,6 +83,50 @@ const entries = [
     imageAlt: 'Boardle on SchoolConnect360°: an empty grid of five rows of five letters, a keyboard and a small green mascot saying “You’ve got this!”',
   },
   {
+    id: 'techtarun',
+    imageFocus: '45%',
+    cloth: 'firozi',
+    light: true,
+    motif: 'kali',
+    imageSize: [1320, 660],
+    title: 'TechTarun',
+    summary: 'Registration and approval portal for a school hackathon',
+    status: 'Event over',
+    role: 'Designer and developer (solo)',
+    description:
+      'A registration and approval portal for an 18-hour school hackathon at JUET Guna (27 to 28 Nov 2026). It manages schools, teachers, teams and students in one system. I designed and built it on my own.',
+    highlights: [
+      'I designed the database, which enforces the event’s rules itself: teams of 2 or 4, classes 9 to 12, one teacher per school and one team per student',
+      'Row-level security lets each role see only its own data, and login opens the right dashboard',
+      'Database functions save each registration completely or not at all',
+      'I set up the self-hosted Supabase server, its HTTPS API and the live domain, and tested the full flow end to end',
+      'I also designed the logo and posters',
+    ],
+    stepsLabel: 'How a team gets in',
+    steps: [
+      {
+        title: 'Teacher registers',
+        text: 'The teacher in charge (SPOC) of each school signs up, and the management team verifies the school.',
+      },
+      {
+        title: 'Teams are added',
+        text: 'The teacher registers each team from their own dashboard and gets a unique team code.',
+      },
+      {
+        title: 'Students join',
+        text: 'They need no account, only the team code. Phone and email are verified by OTP through MSG91.',
+      },
+      {
+        title: 'Teacher approves',
+        text: 'Once every member is approved, the team changes from Nominated to Participant.',
+      },
+    ],
+    tags: ['HTML5', 'CSS3', 'JavaScript', 'Vite', 'Supabase', 'PostgreSQL', 'MSG91'],
+    links: [],
+    imageAlt:
+      'TechTarun 2026 homepage with the tagline “Imagine, Innovate, Inspire” and an event pass dated 27 to 28 November',
+  },
+  {
     id: 'gurukulx-app',
     cloth: 'neel',
     light: true,
@@ -135,35 +181,21 @@ const entries = [
     motif: 'sitara',
     imageSize: [1320, 660],
     title: 'Vigyaan Setu',
-    summary: 'Registration site for a school science competition',
+    summary: 'Registration site for a national school science competition',
     status: 'Event over',
     role: 'Designer and developer (solo)',
     description:
-      'Registration website for the Inter-School Science Project Competition at JUET Guna (24 to 25 Oct 2026). I designed and built it on my own.',
-    highlights: ['Used for real student registrations'],
-    tags: [],
+      'The registration website for Vigyaan Setu 2026, a national-level inter-school science and innovation competition at JUET Guna (24 to 25 Oct 2026). I designed and built it on my own.',
+    highlights: [
+      '75+ students registered through the site',
+      'Schools could find the event details and register in one place',
+      'Student and team details went through Google Forms into sheets the organisers could use directly',
+      'I deployed it on a SchoolConnect360° subdomain and ran it for the live event, with students from many cities taking part',
+    ],
+    tags: ['React.js', 'Google Forms'],
     links: [],
     imageAlt:
       'Vigyaan Setu homepage with the line “a bridge to discovery”, registration buttons and an event card dated 24 to 25 October 2026',
-  },
-  {
-    id: 'techtarun',
-    imageFocus: '45%',
-    cloth: 'firozi',
-    light: true,
-    motif: 'kali',
-    imageSize: [1320, 660],
-    title: 'TechTarun',
-    summary: 'Registration site for a school hackathon',
-    status: 'Event over',
-    role: 'Designer and developer (solo)',
-    description:
-      'Registration website for an 18-hour hackathon at JUET Guna (27 to 28 Nov 2026) for students from Grade 9. I designed and built it on my own.',
-    highlights: ['Used for real student registrations', 'I also designed the logo and posters in Canva'],
-    tags: [],
-    links: [],
-    imageAlt:
-      'TechTarun 2026 homepage with the tagline “Imagine, Innovate, Inspire” and an event pass dated 27 to 28 November',
   },
 ]
 

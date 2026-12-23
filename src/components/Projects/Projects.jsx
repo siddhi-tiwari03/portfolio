@@ -16,11 +16,11 @@ function scrollToProject(list, index, behavior) {
 }
 
 function Media({ project }) {
-  const { image, imageAlt, imageSize = [], imageType, imageFocus } = project
+  const { image, imageAlt, imageSize = [], imageType, imageFocus, steps } = project
   if (!image) return null
 
   return (
-    <div className={`project__media${imageType === 'phone' ? ' project__media--phone' : ''}`}>
+    <div className={`project__media${imageType === 'phone' ? ' project__media--phone' : ''}${steps ? ' project__media--steps' : ''}`}>
       <Buta name={project.motif} className="project__buta" />
       <div className="project__frame">
         <img
@@ -37,11 +37,29 @@ function Media({ project }) {
   )
 }
 
+// How it works, step by step, joined by a running stitch
+function Steps({ label, steps }) {
+  return (
+    <div className="project__steps">
+      <h4>{label}</h4>
+      <ol>
+        {steps.map((step) => (
+          <li key={step.title}>
+            <strong>{step.title}</strong>
+            <p>{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
 function Project({ project, index }) {
   const { id, title, role, status, description, results, resultsLabel, highlights, tags, links } = project
   const className = [
     'project cloth cloth--pinked',
     project.light && 'project--light',
+    project.steps && 'project--steps',
     index % 2 === 1 && 'project--flipped',
   ]
     .filter(Boolean)
@@ -111,6 +129,7 @@ function Project({ project, index }) {
           ))}
         </div>
         <Media project={project} />
+        {project.steps && <Steps label={project.stepsLabel} steps={project.steps} />}
       </article>
     </li>
   )
