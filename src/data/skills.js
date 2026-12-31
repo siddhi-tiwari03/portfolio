@@ -13,12 +13,12 @@ export const stages = [
   {
     title: 'Interface',
     motif: 'sprig',
-    items: ['React.js', 'JavaScript', 'UI/UX design', 'User flow design'],
+    items: ['React.js', 'Next.js', 'JavaScript', 'TypeScript', 'Tailwind CSS', 'UI/UX design', 'User flow design'],
   },
   {
-    title: 'Database',
+    title: 'Backend',
     motif: 'guchha',
-    items: ['Supabase', 'PostgreSQL', 'Database design and management', 'Database hierarchy design'],
+    items: ['Express', 'Prisma', 'Supabase', 'PostgreSQL', 'Database design and management', 'Database hierarchy design'],
   },
   {
     title: 'Launch',
@@ -31,6 +31,6 @@ export const othersLabel = 'I also know'
 
 export const others = [
   { title: 'Languages', items: ['C', 'C++', 'Python', 'HTML5', 'CSS3'] },
-  { title: 'Tools', items: ['Next.js', 'Vite', 'MySQL', 'Git', 'Unix and Linux (basic)'] },
+  { title: 'Tools', items: ['Vite', 'MySQL', 'Git', 'Unix and Linux (basic)'] },
   { title: 'Fundamentals', items: ['Data Structures and Algorithms', 'Object-Oriented Programming (OOP)'] },
 ]

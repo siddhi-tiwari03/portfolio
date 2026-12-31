@@ -17,7 +17,10 @@ export default function Experience() {
                   {job.role}
                   {job.location && `, ${job.location}`}
                 </p>
-                <p className="job__period">{job.period}</p>
+                <p className="job__period">
+                  {job.period}
+                  {job.status && <span className="job__status">{job.status}</span>}
+                </p>
               </div>
               <div>
                 <ul className="job__points">

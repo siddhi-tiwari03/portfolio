@@ -28,7 +28,7 @@ src/
     design/       Images for the Design section (hidden while empty)
 ```
 
-To restyle the site, start with `src/styles/tokens.css`. The resume buttons download `src/assets/resume.pdf` (use a version without a phone number).
+To restyle the site, start with `src/styles/tokens.css`. The resume buttons open or download `src/assets/resume.pdf` (use a version without a phone number).
 
 ## Deploy (Cloudflare Pages)
 - Build command: `npm run build`

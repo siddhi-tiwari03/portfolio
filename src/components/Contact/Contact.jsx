@@ -53,8 +53,9 @@ export default function Contact() {
           ))}
           {resume && (
             <li>
-              <a href={resume.url} download={resume.downloadName}>
+              <a href={resume.url} target="_blank" rel="noopener noreferrer">
                 {resume.label}
+                <span className="sr-only"> (PDF, opens in a new tab)</span>
               </a>
             </li>
           )}

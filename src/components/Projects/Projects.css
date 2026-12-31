@@ -200,6 +200,54 @@
   width: 10rem;
 }
 
+/* In place of a screenshot: what the project does, line by line */
+.project__features {
+  position: relative;
+}
+
+.project__features dl {
+  position: relative;
+}
+
+.project .project__features .project__buta {
+  right: 0;
+  bottom: -7.5rem;
+  left: auto;
+  width: 9rem;
+}
+
+.project__features dl > div {
+  padding-block: var(--space-4);
+  border-top: 2px dashed currentColor;
+}
+
+.project__features dl > div:last-child {
+  border-bottom: 2px dashed currentColor;
+}
+
+.project__features dt {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.project__features dd {
+  margin: 0;
+}
+
+@media (min-width: 48em) {
+  .project__features dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: baseline;
+    gap: var(--space-5);
+  }
+
+  .project__features dd {
+    font-size: 1.125rem;
+  }
+}
+
 /* How it works: a running stitch with a knot at every step */
 .project__steps {
   position: relative;

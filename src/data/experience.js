@@ -1,4 +1,4 @@
-// In the order they appear.
+// In the order they appear. `status` is an optional short label, e.g. "Completed".
 
 export const experience = [
   {
@@ -20,9 +20,15 @@ export const experience = [
     id: 'seoily',
     role: 'Web Development Intern',
     company: 'Seoily Technologies Private Limited',
-    location: 'remote',
-    period: 'Dec 2026 - Present',
-    points: ['Working remotely with the company’s web development team.'],
-    tags: [],
+    location: 'Remote (Mohali)',
+    period: '14 Dec 2026 - 31 Dec 2026',
+    status: 'Completed',
+    points: [
+      'Designed and built the entire UI/UX and frontend of a workforce management platform with Next.js, TypeScript and Tailwind CSS, responsive on phones, tablets and desktops.',
+      'Built project and task time tracking with Express, Prisma and PostgreSQL, with role-based access.',
+      'Developed a Super Admin dashboard with audit logs, analytics, feature switches and single-use, expiring invitation links.',
+      'Added daily employee summaries and meeting time tracking through read-only Google Calendar access (OAuth).',
+    ],
+    tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Express', 'Prisma', 'PostgreSQL', 'Google Calendar API'],
   },
 ]

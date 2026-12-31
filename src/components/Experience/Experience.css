@@ -16,7 +16,19 @@
 }
 
 .job__period {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  margin-top: var(--space-1);
   color: var(--ink-soft);
+}
+
+.job__status {
+  padding: 0.15rem 0.7rem 0.05rem;
+  border: 1.5px dashed currentColor;
+  border-radius: 0.3rem;
+  font-weight: 600;
 }
 
 .job__points {

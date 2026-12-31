@@ -25,7 +25,7 @@ export const profile = {
     : null,
 
   hero: {
-    lead: 'Full stack developer and designer. B.Tech Computer Science student at JUET Guna (2025-2029), interning at SchoolConnect360° and Seoily Technologies.',
+    lead: 'Full stack developer and designer. B.Tech Computer Science student at JUET Guna (2025-2029), interning at SchoolConnect360°.',
     actions: [
       { label: 'See my work', href: '#projects' },
       { label: 'Contact me', href: '#contact' },

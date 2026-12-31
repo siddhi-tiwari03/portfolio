@@ -13,6 +13,8 @@
 //   resultsLabel     line above the results (e.g. "Team results")
 //   results          optional before/after numbers [{ label, from, to }]
 //   highlights       optional list of key results
+//   features         optional list [{ title, text }] shown where the screenshot would be,
+//                    for a project that has none
 //   steps            optional list of how it works, in order [{ title, text }]
 //   stepsLabel       line above the steps
 //   tags             tech tags
@@ -125,6 +127,33 @@ const entries = [
     links: [],
     imageAlt:
       'TechTarun 2026 homepage with the tagline “Imagine, Innovate, Inspire” and an event pass dated 27 to 28 November',
+  },
+  {
+    id: 'workforce-management-platform',
+    cloth: 'gulabi',
+    motif: 'kamal',
+    title: 'Workforce Management Platform',
+    summary: 'Work and meeting time tracking for companies',
+    role: 'Internship project at Seoily',
+    description: 'A platform to track work and meeting time across companies and teams.',
+    features: [
+      {
+        title: 'UI/UX and frontend',
+        text: 'Clickable summary cards, filters, loading placeholders, helpful empty states and phone-friendly layouts.',
+      },
+      {
+        title: 'Time tracking',
+        text: 'Logged against projects and tasks, saved in PostgreSQL through Prisma. Employees see their own, managers see their team, owners and HR see those below them.',
+      },
+      {
+        title: 'Super Admin',
+        text: 'Manages companies and users in one place. New owners get a one-time link to set their own password.',
+      },
+      { title: 'Meeting tracking', text: 'Read-only Google Calendar connection.' },
+      { title: 'Workflow', text: 'Git, working on my own branch.' },
+    ],
+    tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Express', 'Prisma', 'PostgreSQL', 'Google Calendar API'],
+    links: [],
   },
   {
     id: 'gurukulx-app',

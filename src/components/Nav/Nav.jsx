@@ -56,10 +56,12 @@ export default function Nav() {
               <a
                 className="nav__resume"
                 href={profile.resume.url}
-                download={profile.resume.downloadName}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
               >
                 {profile.resume.label}
+                <span className="sr-only"> (PDF, opens in a new tab)</span>
               </a>
             </li>
           )}

@@ -37,6 +37,23 @@ function Media({ project }) {
   )
 }
 
+// What a project without a screenshot does, in the place of the picture
+function Features({ features, motif }) {
+  return (
+    <div className="project__features">
+      <Buta name={motif} className="project__buta" />
+      <dl>
+        {features.map((feature) => (
+          <div key={feature.title}>
+            <dt>{feature.title}</dt>
+            <dd>{feature.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  )
+}
+
 // How it works, step by step, joined by a running stitch
 function Steps({ label, steps }) {
   return (
@@ -55,12 +72,14 @@ function Steps({ label, steps }) {
 }
 
 function Project({ project, index }) {
-  const { id, title, role, status, description, results, resultsLabel, highlights, tags, links } = project
+  const { id, title, role, status, description, results, resultsLabel, highlights, tags, links, features } = project
+  // Screenshots take turns on the right and the left
+  const flipped = project.image && projects.slice(0, index).filter((other) => other.image).length % 2 === 1
   const className = [
     'project cloth cloth--pinked',
     project.light && 'project--light',
     project.steps && 'project--steps',
-    index % 2 === 1 && 'project--flipped',
+    flipped && 'project--flipped',
   ]
     .filter(Boolean)
     .join(' ')
@@ -107,11 +126,13 @@ function Project({ project, index }) {
             </div>
           )}
 
-          <ul className="project__highlights">
-            {highlights.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+          {highlights && (
+            <ul className="project__highlights">
+              {highlights.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          )}
 
           {tags.length > 0 && (
             <ul className="project__tags" aria-label="Technologies">
@@ -129,6 +150,7 @@ function Project({ project, index }) {
           ))}
         </div>
         <Media project={project} />
+        {features && <Features features={features} motif={project.motif} />}
         {project.steps && <Steps label={project.stepsLabel} steps={project.steps} />}
       </article>
     </li>
