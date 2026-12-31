@@ -15,41 +15,43 @@ function scrollToProject(list, index, behavior) {
   window.scrollTo({ top, behavior })
 }
 
-function Media({ project }) {
-  const { image, imageAlt, imageSize = [], imageType, imageFocus, steps } = project
-  if (!image) return null
-
+function Screenshot({ image, imageAlt, imageSize = [], phoneImage, phoneSize = [] }) {
   return (
-    <div className={`project__media${imageType === 'phone' ? ' project__media--phone' : ''}${steps ? ' project__media--steps' : ''}`}>
-      <Buta name={project.motif} className="project__buta" />
-      <div className="project__frame">
+    <div className="project__frame">
+      <picture>
+        {phoneImage && (
+          <source media="(max-width: 36em)" srcSet={phoneImage} width={phoneSize[0]} height={phoneSize[1]} />
+        )}
         <img
           src={image}
           alt={imageAlt}
           width={imageSize[0]}
           height={imageSize[1]}
-          style={{ objectPosition: imageFocus }}
           loading="lazy"
           decoding="async"
         />
-      </div>
+      </picture>
     </div>
   )
 }
 
-// What a project without a screenshot does, in the place of the picture
-function Features({ features, motif }) {
+function Media({ project }) {
+  const { image, imageType, secondImage, steps } = project
+  if (!image) return null
+  const className = [
+    'project__media',
+    imageType === 'phone' && 'project__media--phone',
+    steps && 'project__media--steps',
+    secondImage && 'project__media--pair',
+  ]
+    .filter(Boolean)
+    .join(' ')
+
   return (
-    <div className="project__features">
-      <Buta name={motif} className="project__buta" />
-      <dl>
-        {features.map((feature) => (
-          <div key={feature.title}>
-            <dt>{feature.title}</dt>
-            <dd>{feature.text}</dd>
-          </div>
-        ))}
-      </dl>
+    <div className={className}>
+      <Buta name={project.motif} className="project__buta" />
+      <Screenshot {...project} />
+      {secondImage && <Screenshot {...secondImage} />}
     </div>
   )
 }
@@ -72,7 +74,7 @@ function Steps({ label, steps }) {
 }
 
 function Project({ project, index }) {
-  const { id, title, role, status, description, results, resultsLabel, highlights, tags, links, features } = project
+  const { id, title, role, status, description, results, resultsLabel, highlights, tags, links } = project
   // Screenshots take turns on the right and the left
   const flipped = project.image && projects.slice(0, index).filter((other) => other.image).length % 2 === 1
   const className = [
@@ -150,7 +152,6 @@ function Project({ project, index }) {
           ))}
         </div>
         <Media project={project} />
-        {features && <Features features={features} motif={project.motif} />}
         {project.steps && <Steps label={project.stepsLabel} steps={project.steps} />}
       </article>
     </li>

@@ -13,15 +13,16 @@
 //   resultsLabel     line above the results (e.g. "Team results")
 //   results          optional before/after numbers [{ label, from, to }]
 //   highlights       optional list of key results
-//   features         optional list [{ title, text }] shown where the screenshot would be,
-//                    for a project that has none
 //   steps            optional list of how it works, in order [{ title, text }]
 //   stepsLabel       line above the steps
 //   tags             tech tags
 //   links            optional [{ label, url }]
-//   imageFocus       which part of a wide screenshot phones show, e.g. '20%' (0% is the left)
 //   imageAlt         alt text for the screenshot (required if there is one)
 //   imageSize        [width, height] of the screenshot, so the page doesn't jump
+//   secondImage      optional second screenshot { imageAlt, imageSize, phoneSize }; its
+//                    file is named after the id plus -2 (e.g. boardle-2.webp)
+//   phoneSize        [width, height] of a closer version for phones, if there is one; its
+//                    file name ends in -phone (e.g. boardle-phone.webp)
 //   imageType        'phone' for a tall app screenshot; leave out for a website
 //
 // Screenshots: put a file named after the project's id in src/assets/projects/
@@ -42,6 +43,54 @@ const findScreenshot = (id) => {
 }
 
 const entries = [
+  {
+    id: 'workforce-management-platform',
+    cloth: 'gulabi',
+    motif: 'sitara',
+    imageSize: [1400, 580],
+    phoneSize: [1100, 596],
+    title: 'Workforce Management Platform',
+    summary: 'Work and meeting time tracking for companies',
+    role: 'Internship project at Seoily',
+    description:
+      'One place for a company to track work hours, projects, tasks and meetings, with a dashboard for each role.',
+    highlights: [
+      'Interface: clickable summary cards, filters, loading placeholders, helpful empty states and phone-friendly layouts',
+      'Access: employees see their own time, managers see their team, owners and HR see those below them',
+      'Super Admin: manages companies and users in one place, and new owners get a one-time link to set their own password',
+      'Meeting tracking: I connected the Google Calendar API with read-only access (OAuth), so meeting time is counted too',
+      'Workflow: Git, working on my own branch',
+    ],
+    stepsLabel: 'From problem to product',
+    steps: [
+      {
+        title: 'The problem',
+        text: 'When work hours, tasks and meetings are tracked in separate places, a company can’t easily see where its team’s time goes.',
+      },
+      {
+        title: 'What it solves',
+        text: 'It brings them together. HR can see who is working now, the hours logged and how much time each project takes.',
+      },
+      {
+        title: 'How it works',
+        text: 'People log time against projects and tasks. Their meeting time comes in from Google Calendar.',
+      },
+      {
+        title: 'What I built',
+        text: 'The entire UI/UX and frontend, time tracking, meeting tracking with the Google Calendar API, daily employee summaries and the Super Admin dashboard.',
+      },
+    ],
+    tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Express', 'Prisma', 'PostgreSQL', 'Google Calendar API'],
+    links: [],
+    imageAlt:
+      'WorkNest homepage with the headline “Know where your team’s time goes” beside a large clock ringed by team members',
+    secondImage: {
+      imageSize: [1400, 500],
+      phoneSize: [1100, 469],
+      imageAlt:
+        'WorkNest dashboard for HR in a demo company: who is working now, attendance, hours today and this week, active projects and open tasks',
+    },
+  },
   {
     id: 'schoolconnect360-website',
     cloth: 'haldi',
@@ -64,7 +113,6 @@ const entries = [
   },
   {
     id: 'boardle',
-    imageFocus: '45%',
     cloth: 'jamun',
     light: true,
     motif: 'keri',
@@ -86,7 +134,6 @@ const entries = [
   },
   {
     id: 'techtarun',
-    imageFocus: '45%',
     cloth: 'firozi',
     light: true,
     motif: 'kali',
@@ -129,58 +176,7 @@ const entries = [
       'TechTarun 2026 homepage with the tagline “Imagine, Innovate, Inspire” and an event pass dated 27 to 28 November',
   },
   {
-    id: 'workforce-management-platform',
-    cloth: 'gulabi',
-    motif: 'kamal',
-    title: 'Workforce Management Platform',
-    summary: 'Work and meeting time tracking for companies',
-    role: 'Internship project at Seoily',
-    description: 'A platform to track work and meeting time across companies and teams.',
-    features: [
-      {
-        title: 'UI/UX and frontend',
-        text: 'Clickable summary cards, filters, loading placeholders, helpful empty states and phone-friendly layouts.',
-      },
-      {
-        title: 'Time tracking',
-        text: 'Logged against projects and tasks, saved in PostgreSQL through Prisma. Employees see their own, managers see their team, owners and HR see those below them.',
-      },
-      {
-        title: 'Super Admin',
-        text: 'Manages companies and users in one place. New owners get a one-time link to set their own password.',
-      },
-      { title: 'Meeting tracking', text: 'Read-only Google Calendar connection.' },
-      { title: 'Workflow', text: 'Git, working on my own branch.' },
-    ],
-    tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Express', 'Prisma', 'PostgreSQL', 'Google Calendar API'],
-    links: [],
-  },
-  {
-    id: 'gurukulx-app',
-    cloth: 'neel',
-    light: true,
-    motif: 'guchha',
-    imageSize: [720, 959],
-    title: 'GurukulX App',
-    summary: 'Android study app',
-    role: 'UI/UX and design (team product)',
-    description:
-      'The Android study app from SchoolConnect360°. I worked on its UI/UX and user flow, and designed its logo.',
-    highlights: ['Live on Google Play'],
-    tags: ['UI/UX', 'Android'],
-    links: [
-      {
-        label: 'View on Google Play',
-        url: 'https://play.google.com/store/apps/details?id=in.co.schoolconnect360.gurukulX',
-      },
-    ],
-    imageType: 'phone',
-    imageAlt:
-      'GurukulX app home screen with a daily goal card and round buttons for subjects such as Physics, Chemistry, Maths and Biology',
-  },
-  {
     id: 'juet-official-website',
-    imageFocus: '0%',
     cloth: 'pista',
     motif: 'sprig',
     imageSize: [1400, 666],
@@ -205,7 +201,6 @@ const entries = [
   },
   {
     id: 'vigyaan-setu',
-    imageFocus: '20%',
     cloth: 'narangi',
     motif: 'sitara',
     imageSize: [1320, 660],
@@ -226,9 +221,38 @@ const entries = [
     imageAlt:
       'Vigyaan Setu homepage with the line “a bridge to discovery”, registration buttons and an event card dated 24 to 25 October 2026',
   },
+  {
+    id: 'gurukulx-app',
+    cloth: 'neel',
+    light: true,
+    motif: 'guchha',
+    imageSize: [720, 959],
+    title: 'GurukulX App',
+    summary: 'Android study app',
+    role: 'UI/UX and design (team product)',
+    description:
+      'The Android study app from SchoolConnect360°. I worked on its UI/UX and user flow, and designed its logo.',
+    highlights: ['Live on Google Play'],
+    tags: ['UI/UX', 'Android'],
+    links: [
+      {
+        label: 'View on Google Play',
+        url: 'https://play.google.com/store/apps/details?id=in.co.schoolconnect360.gurukulX',
+      },
+    ],
+    imageType: 'phone',
+    imageAlt:
+      'GurukulX app home screen with a daily goal card and round buttons for subjects such as Physics, Chemistry, Maths and Biology',
+  },
 ]
 
 export const projects = entries.map((project) => ({
   ...project,
   image: findScreenshot(project.id),
+  phoneImage: findScreenshot(`${project.id}-phone`),
+  secondImage: project.secondImage && {
+    ...project.secondImage,
+    image: findScreenshot(`${project.id}-2`),
+    phoneImage: findScreenshot(`${project.id}-2-phone`),
+  },
 }))
